@@ -1,0 +1,9 @@
+.vs/
+bin/
+obj/
+*.user
+*.pdb
+*.pld
+Thumbs.db
+Desktop.ini
+!DrawPhoto.exe
