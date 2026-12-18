@@ -1,47 +1,47 @@
 # DrawPhoto
 
-Конвертер фотографий для режима «Повтори» в карте **Draw Contest** для Warcraft III. Работает на Windows 10 и 11 с .NET Framework 4.8. Установка и подключение к интернету для конвертации не нужны.
+A photo converter for the "Copy" mode in the **Draw Contest** custom map for Warcraft III. Runs on Windows 10 and 11 with .NET Framework 4.8. No installation or internet connection is required for conversion.
 
-DrawPhoto выбирает язык интерфейса Windows. Доступны русский, английский, испанский, итальянский, немецкий, корейский и французский. Для остальных языков используется английский. В правом верхнем углу можно сменить язык до закрытия программы. Выбранная фотография и код сохранятся.
+DrawPhoto selects the Windows interface language. Russian, English, Spanish, Italian, German, Korean, and French are available. English is used for all other languages. You can switch the language in the top right corner until the program is closed. The selected photo and code will be preserved.
 
-![Окно DrawPhoto с выбором языка, фотографии и полным путём сохранения](docs/preview.png)
+![DrawPhoto window showing language selection, photo, and full save path](docs/preview.png)
 
-## Как играть со своей фотографией
+## How to Play With Your Own Photo
 
-1. Скачайте [DrawPhoto.exe](./DrawPhoto.exe) через **Download raw file** или возьмите EXE из раздела Releases, если там опубликована сборка. Для запуска достаточно одного файла.
-2. Запустите программу на том компьютере и под той учётной записью Windows, где будете играть.
-3. Нажмите **Выбрать фото** или перетащите изображение в окно. Проверьте квадратный предпросмотр.
-4. Нажмите **Сохранить для игры**, затем **Копировать**.
-5. В режиме «Повтори» вставьте восьмизначный код в поле выбора фотографии и нажмите **Подтвердить**.
+1. Download [DrawPhoto.exe](./DrawPhoto.exe) via **Download raw file**, or get the EXE from the Releases section if a build is published there. Only a single file is needed to run the app.
+2. Launch the program on the same computer and Windows user account you will be playing on.
+3. Click **Select Photo** or drag and drop an image into the window. Check the square preview.
+4. Click **Save for Game**, then **Copy**.
+5. In the "Copy" mode, paste the eight-character code into the photo selection field and click **Confirm**.
 
-Программу можно закрыть сразу после сохранения. Когда подойдёт ваша очередь, карта передаст изображение всем участникам. Другим игрокам конвертер не нужен. Используйте только фотографии, которыми готовы поделиться.
+You can close the program immediately after saving. When your turn comes, the map will transfer the image to all participants. Other players do not need the converter. Only use photos that you are comfortable sharing.
 
-## Форматы и хранение
+## Formats and Storage
 
-- Поддерживаются PNG, JPEG, BMP, TGA (24/32 бита, включая RLE) и WebP при наличии кодека Windows. Если WebP не открывается, выберите PNG или JPEG.
-- Ограничение на входной файл составляет 200 МБ и 40 мегапикселей. Для игры изображение растягивается до 240 × 240 пикселей. Прозрачные места получают белый фон. Исходный файл не меняется.
-- Программа спрашивает у Windows путь к «Документам» текущего пользователя, включая перенаправленную папку. Вручную выбирать каталог Warcraft III не требуется.
-- Обычный путь — `C:\Users\<User>\Documents\Warcraft III\CustomMapData\DrawContest\<код>\`. Внизу окна виден полный путь для вашей учётной записи. После сохранения вместо `<код>` появится восьмизначный код фотографии. Это имя папки с 16 файлами от `1.pld` до `16.pld`. Код работает, пока файлы доступны игре на этом компьютере.
+- Supports PNG, JPEG, BMP, TGA (24/32-bit, including RLE), and WebP if the Windows codec is installed. If a WebP file does not open, choose PNG or JPEG instead.
+- The input file limit is 200 MB and 40 megapixels. For the game, the image is stretched to 240 × 240 pixels. Transparent areas are filled with a white background. The original file remains unchanged.
+- The program queries Windows for the current user's "Documents" folder path, including redirected folders. You do not need to select the Warcraft III directory manually.
+- The default path is `C:\Users\<User>\Documents\Warcraft III\CustomMapData\DrawContest\<code>\`. The full path for your user account is displayed at the bottom of the window. After saving, `<code>` is replaced by the eight-character photo code. This is the name of the folder containing 16 files from `1.pld` to `16.pld`. The code works as long as the files remain accessible to the game on this computer.
 
-## Если возникла проблема
+## Troubleshooting
 
-**Игра не принимает код.** Проверьте, что выбрали «Повтори» и ввели восемь символов без пробелов. Сохраните картинку под той же учётной записью, из которой запускаете игру. Используйте только файлы, созданные вами с помощью конвертера.
+**The game does not accept the code.** Make sure you selected the "Copy" mode and entered eight characters without spaces. Save the image under the same Windows user account you use to launch the game. Only use files created by you with the converter.
 
-**Ошибка сохранения.** Проверьте доступ к папке «Документы». Программа не перезаписывает чужие или повреждённые данные при совпадении кода. При конфликте сохраните резервную копию указанной папки и переместите её из `DrawContest`, затем повторите сохранение.
+**Save error.** Check write permissions for the "Documents" folder. The program does not overwrite foreign or corrupted data if a code collision occurs. In case of a conflict, back up the specified folder and move it out of `DrawContest`, then try saving again.
 
-## Сборка из исходников
+## Building From Source
 
-На Windows с .NET Framework 4.8 выполните в корне этого проекта:
+On Windows with .NET Framework 4.8, run the following commands in the root directory of this project:
 
 ```bat
 build.cmd
 test.cmd
 ```
 
-Скрипты используют компилятор C# из .NET Framework. Visual Studio, Node.js, Warcraft III и исходники карты для сборки не требуются. Результат сборки — `DrawPhoto.exe`. Интерфейс встроен в EXE.
+The scripts use the C# compiler included with .NET Framework. Visual Studio, Node.js, Warcraft III, and the map source files are not required to build. The build output is `DrawPhoto.exe`. The user interface is embedded into the EXE.
 
-Тесты работают во временном каталоге. Они проверяют открытие интерфейса, чтение изображений, обработку прозрачности, повторное сохранение и защиту от перезаписи. Для контрольного изображения проверяются код `7D3FE4BF` и SHA-256 всех 16 файлов, полученных исходным конвертером.
+The tests run in a temporary directory. They verify UI startup, image decoding, transparency handling, re-saving, and overwrite protection. For a reference image, they validate the `7D3FE4BF` code and the SHA-256 hashes of all 16 files generated by the original converter.
 
-## Формат данных
+## Data Format
 
-Пиксели идут слева направо, сверху вниз. Для 240 × 240 пикселей получается 172 800 байт RGB. После Base64 строка длиной 230 400 символов делится на 16 частей по 14 400. Код фотографии — Adler-32 от ASCII-строки Base64, записанный восемью шестнадцатеричными цифрами. Каждая часть упакована в текстовый файл Warcraft III Preloader.
+Pixels are ordered left-to-right, top-to-bottom. A 240 × 240 pixel image produces 172,800 RGB bytes. After Base64 encoding, the resulting 230,400-character string is split into 16 chunks of 14,400 characters each. The photo code is the Adler-32 checksum of the ASCII Base64 string, formatted as eight hexadecimal digits. Each chunk is wrapped in a Warcraft III Preloader text file.
