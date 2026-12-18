@@ -1,5 +1,7 @@
 # DrawPhoto
 
+NAVIGATE TO [releases](https://github.com/Illeyrocci/DrawPhotos/releases/tag/1.0.0) and download exe file. Just open it then and it'll do! 
+
 A photo converter for the "Copy" mode in the **Draw Contest** custom map for Warcraft III. Runs on Windows 10 and 11 with .NET Framework 4.8. No installation or internet connection is required for conversion.
 
 DrawPhoto selects the Windows interface language. Russian, English, Spanish, Italian, German, Korean, and French are available. English is used for all other languages. You can switch the language in the top right corner until the program is closed. The selected photo and code will be preserved.
